@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module type="JAVA_MODULE" version="4">
+  <component name="NewModuleRootManager" inherit-compiler-output="true">
+    <exclude-output />
+    <content url="file://$MODULE_DIR$/bistro">
+      <sourceFolder url="file://$MODULE_DIR$/bistro/src/main/java" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/bistro/src/test/java" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/bistro/target/generated-sources/annotations" isTestSource="false" />
+    </content>
+    <content url="file://$MODULE_DIR$/notifications-service">
+      <sourceFolder url="file://$MODULE_DIR$/notifications-service/src/main/java" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/notifications-service/src/test/java" isTestSource="false" />
+    </content>
+    <orderEntry type="inheritedJdk" />
+    <orderEntry type="sourceFolder" forTests="false" />
+  </component>
+</module>

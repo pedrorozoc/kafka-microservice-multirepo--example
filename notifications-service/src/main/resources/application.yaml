@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: notifications-service
+
+  profiles:
+    active: dev
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: notifications
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+        spring.json.trusted.packages: "com.bistro.*"
+        spring.json.type.mapping: >
+          com.bistro.reservations.events.ReservationConfirmatedV2:com.bistro.notifications.events.ReservationConfirmatedV2,
+          com.bistro.reservations.events.ReservationCancelled:com.bistro.notifications.events.ReservationCancelled,
+          com.bistro.reservations.events.ReservationRejected:com.bistro.notifications.events.ReservationRejected
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+            
+
+server:
+  port: 8081
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  mail:
+    host: localhost
+    port: 1025
+
+logging:
+  level:
+    com.bistro: DEBUG
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  mail:
+    host: ${MAIL_HOST}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+
+logging:
+  level:
+    com.bistro: INFO
